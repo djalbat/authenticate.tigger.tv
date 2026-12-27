@@ -16,13 +16,7 @@ div {
 
     ;
 
-    grid-template-rows: $mainHeaderMobileTabletHeight auto 1fr;
-
-    @media (min-width: $desktop) {
-
-      grid-template-rows: auto auto 1fr;
-
-    }
+    grid-template-rows: auto auto 1fr;
   }
 
   &.checkbox {

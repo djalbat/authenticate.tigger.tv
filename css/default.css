@@ -1,33 +1,3 @@
-@font-face {
-  src: url("${host}/font/STIXTwoMath-Regular.woff2");
-  font-family: "STIXTwoMath";
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  src: url("${host}/font/STIXTwoText-Regular.woff2");
-  font-family: "STIXTwoText";
-  font-weight: normal;
-  font-style: normal;
-}
-@font-face {
-  src: url("${host}/font/STIXTwoText-Bold.woff2");
-  font-family: "STIXTwoText";
-  font-weight: bold;
-  font-style: normal;
-}
-@font-face {
-  src: url("${host}/font/STIXTwoText-Italic.woff2");
-  font-family: "STIXTwoText";
-  font-weight: normal;
-  font-style: italic;
-}
-@font-face {
-  src: url("${host}/font/STIXTwoText-BoldItalic.woff2");
-  font-family: "STIXTwoText";
-  font-weight: bold;
-  font-style: italic;
-}
 *,
 *::after,
 *::before {
@@ -56,11 +26,28 @@ textarea {
 
 html {
   font-size: 10px;
+}
+
+body {
+  font-size: 2rem;
   line-height: 1.5;
-  font-family: "STIXTwoText", "STIXTwoMath";
-  font-kerning: normal;
-  font-synthesis: none;
-  font-variant-ligatures: common-ligatures contextual;
+  font-family: "Tahoma", "Lucida Grande", "Lucida Sans Unicode", "DejaVu Sans", Verdana, sans-serif;
+  margin-left: 20rem;
+}
+
+body::before {
+  top: 0;
+  left: 0;
+  width: 20rem;
+  bottom: 0;
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  background-color: lightgrey;
+  background-size: 16rem auto;
+  background-image: url("${host}/image/2.svg");
+  background-repeat: no-repeat;
+  background-position: 2rem 2rem;
 }
 
 div.view {
@@ -71,12 +58,7 @@ div.view {
   background-color: #ffffff;
   grid-template-columns: auto;
   grid-template-areas: "header" "dialog" "form";
-  grid-template-rows: 16rem auto 1fr;
-}
-@media (min-width: 1000px) {
-  div.view {
-    grid-template-rows: auto auto 1fr;
-  }
+  grid-template-rows: auto auto 1fr;
 }
 div.checkbox {
   margin-bottom: 1.7rem;
@@ -105,28 +87,6 @@ div.dialog-foreground.success {
   color: #0a5205;
 }
 
-header {
-  display: grid;
-  padding: 1.7rem;
-  grid-row-gap: 1.7rem;
-  height: 16rem;
-  padding-bottom: 1.7rem;
-  background-color: #332f32;
-  grid-template-rows: 1fr 1fr;
-  grid-template-columns: auto;
-  grid-template-areas: " primary-heading " " . ";
-}
-@media (min-width: 1000px) {
-  header {
-    height: auto;
-    padding-bottom: 0;
-    background-color: inherit;
-    grid-template-rows: auto;
-    grid-template-columns: auto auto;
-    grid-template-areas: " primary-heading . ";
-  }
-}
-
 section.dialog-buttons {
   top: 0;
   left: 0;
@@ -146,29 +106,12 @@ p.dialog-message {
 }
 
 a.header {
-  grid-area: primary-heading;
   font-size: 3.4rem;
   font-weight: bold;
   text-decoration: none;
-  color: #ffffff;
-  align-self: center;
-  justify-self: center;
-}
-a.header :visited {
-  color: #ffffff;
-}
-@media (min-width: 1000px) {
-  a.header {
-    color: #332f32;
-    align-self: start;
-    justify-self: start;
-  }
-  a.header :visited {
-    color: #332f32;
-  }
-}
-a.header::after {
-  content: "Open Mathematics";
+  color: #332f32;
+  align-self: start;
+  justify-self: start;
 }
 
 form {
@@ -245,7 +188,6 @@ input[type=checkbox]:disabled:checked::after {
 label {
   display: block;
   font-size: 1.7rem;
-  font-weight: bold;
   margin-right: 0.8rem;
   margin-bottom: 0.8rem;
 }

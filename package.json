@@ -1,15 +1,6 @@
 {
-  "author": "James Smith",
-  "license": "MIT, Anti-996",
-  "homepage": "https://github.com/xomicloud/theme-builder",
-  "description": "Build themes for Xomi.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/xomicloud/theme-builder"
-  },
   "devDependencies": {
     "lively-cli": "^2.0.77",
-    "necessary": "^16.0.10",
     "sass": "^1.109.0",
     "subservience": "^1.2.10"
   },

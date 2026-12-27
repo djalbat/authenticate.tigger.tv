@@ -1,0 +1,23 @@
+@use "variables" as *;
+
+body {
+  font-size: 2rem;
+  line-height: 1.5;
+  font-family: "Tahoma", "Lucida Grande", "Lucida Sans Unicode", "DejaVu Sans", Verdana, sans-serif;
+  margin-left: 20rem;
+}
+
+body::before {
+  top: 0;
+  left: 0;
+  width: 20rem;
+  bottom: 0;
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  background-color: lightgrey;
+  background-size: 16rem auto;
+  background-image: url("${host}/image/2.svg");
+  background-repeat: no-repeat;
+  background-position: 2rem 2rem;
+}
