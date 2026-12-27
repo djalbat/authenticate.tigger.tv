@@ -1,0 +1,10 @@
+@use "variables" as *;
+
+html {
+  font-size: 10px;
+  line-height: 1.5;
+  font-family: "STIXTwoText", "STIXTwoMath";
+  font-kerning: normal;
+  font-synthesis: none;
+  font-variant-ligatures: common-ligatures contextual;
+}

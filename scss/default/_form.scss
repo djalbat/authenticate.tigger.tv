@@ -1,0 +1,6 @@
+@use "variables" as *;
+
+form {
+  padding: $normalSize;
+  grid-area: form;
+}

@@ -1,0 +1,56 @@
+@use "variables" as *;
+
+button {
+  font-size: $normalSize;
+  cursor: pointer;
+  outline: none;
+
+  &:focus {
+    box-shadow: 0 0 0 2px $midGrey;
+  }
+
+  &:not(:disabled):hover {
+    text-decoration: underline;
+  }
+
+  &.link {
+    color: $lapis;
+    display: block;
+    background: transparent;
+    margin-bottom: $halfSize;
+  }
+
+  &.submit {
+    color: $darkGrey;
+    border: 1px solid $darkGrey;
+    height: $hugeSize;
+    display: inline-block;
+    padding-left: $normalSize;
+    padding-right: $normalSize;
+    text-transform: uppercase;
+    background-color: $lightGrey;
+
+    &:disabled {
+      color: $darkGrey;
+      cursor: default;
+      background-color: $white;
+    }
+  }
+
+  &.dialog {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: auto;
+    border: none;
+    padding: 0;
+    position: absolute;
+    font-size: 0;
+    background: transparent;
+
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@use "variables" as *;
+
+div {
+  &.view {
+    color: $darkGrey;
+    display: grid;
+    min-height: 100vh;
+    flex-direction: column;
+    background-color: $white;
+    grid-template-columns: auto;
+    grid-template-areas:
+
+      "header"
+      "dialog"
+      "form"
+
+    ;
+
+    grid-template-rows: $mainHeaderMobileTabletHeight auto 1fr;
+
+    @media (min-width: $desktop) {
+
+      grid-template-rows: auto auto 1fr;
+
+    }
+  }
+
+  &.checkbox {
+    margin-bottom: $normalSize;
+  }
+
+  &.input {
+    margin-bottom: $normalSize;
+  }
+
+  &.link-buttons {
+    margin-top: $normalSize;
+  }
+
+  &.dialog {
+    padding: $normalSize;
+    grid-area: dialog;
+    padding-bottom: 0;
+  }
+
+  &.dialog-background {
+    display: none;
+  }
+
+  &.dialog-foreground {
+    position: relative;
+
+    &.error {
+      color: $fiery;
+    }
+
+    &.success {
+      color: $felix;
+    }
+  }
+}

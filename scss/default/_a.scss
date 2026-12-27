@@ -1,0 +1,34 @@
+@use "variables" as *;
+
+a {
+  &.header {
+    grid-area: primary-heading;
+
+    font-size: $hugeSize;
+    font-weight: bold;
+    text-decoration: none;
+
+    color: $white;
+    align-self: center;
+    justify-self: center;
+
+    :visited {
+      color: $white;
+    }
+
+    @media (min-width: $desktop) {
+
+      color: $darkGrey;
+      align-self: start;
+      justify-self: start;
+
+      :visited {
+        color: $darkGrey;
+      }
+    }
+
+    &::after {
+      content: "Open Mathematics";
+    }
+  }
+}

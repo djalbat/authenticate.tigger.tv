@@ -1,0 +1,16 @@
+@use "variables" as *;
+
+label {
+  display: block;
+  font-size: $normalSize;
+  font-weight: bold;
+  margin-right: $halfSize;
+  margin-bottom: $halfSize;
+
+  &.checkbox {
+    display: inline-block;
+    margin-left: $halfSize;
+    margin-bottom: 0;
+    vertical-align: middle;
+  }
+}

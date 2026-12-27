@@ -1,0 +1,118 @@
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <title>Open Mathematics</title>
+
+    <link rel="stylesheet" href="css/default.css">
+
+  </head>
+  <body>
+
+    <div class="view">
+      <div class="success dialog" style="display: flex;">
+        <div class="dialog-background"></div>
+        <div class="success dialog-foreground">
+          <p class="dialog-message">
+            A reset password email has been sent
+          </p>
+          <section class="success dialog-buttons">
+            <button class="dialog">
+              Close
+            </button>
+          </section>
+        </div>
+      </div>
+      <div class="error dialog" style="display: none;">
+        <div class="dialog-background"></div>
+        <div class="error dialog-foreground">
+          <p class="dialog-message">
+            Unable to create an account. Have you created an account with this email already?
+          </p>
+          <section class="error dialog-buttons">
+            <button class="dialog">
+              Close
+            </button>
+          </section>
+        </div>
+      </div>
+    <header>
+      <a href="https://openmathematics.org" class="header"></a>
+    </header>
+    <form>
+      <div class="input">
+        <label class="email-address">
+          Email address
+        </label>
+        <input type="text" name="email_address" class="error">
+        <p class="error">
+          The email address is not valid.
+        </p>
+      </div>
+      <div class="input">
+        <label class="password">
+          Password
+        </label>
+        <input type="password" name="password">
+        <p class="error" style="display: none;">
+          Passwords must have at least six characters.
+        </p>
+      </div>
+      <div class="checkbox">
+        <input name="agree_to_terms" class="error" type="checkbox"><label class="checkbox">I agree to the terms</label>
+        <p class="error">
+          You must agree to the terms.
+        </p>
+      </div>
+      <div class="checkbox">
+        <input name="remember_me" type="checkbox"><label class="checkbox">Remember me</label>
+        <p class="error" style="display: none;">
+          Remember me
+        </p>
+      </div>
+      <button class="submit">
+        Create a Xomi account
+      </button>
+      <div class="link-buttons">
+        <button class="link">
+          Sign in to your account
+        </button>
+        <button class="link">
+          Reset password
+        </button>
+      </div>
+    </form>
+    <footer>
+      <a href="https://xomi.cloud/info#terms" class="footer">
+        Terms
+      </a>
+      <a href="https://xomi.cloud/info#privacy" class="footer">
+        Privacy
+      </a>
+      <a href="https://xomi.cloud/info#company" class="footer">
+        Company
+      </a>
+    </footer>
+    </div>
+
+    <script>
+
+      var xmlHttpRequest = new XMLHttpRequest();
+
+      xmlHttpRequest.onreadystatechange = function() {
+        if (xmlHttpRequest.readyState == 4) {
+          if (xmlHttpRequest.status == 200) {
+            location.reload();
+          }
+        }
+      };
+
+      xmlHttpRequest.open("GET", "/live-reload");
+
+      xmlHttpRequest.send();
+
+    </script>
+
+  </body>
+</html>

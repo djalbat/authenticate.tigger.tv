@@ -1,0 +1,78 @@
+@use "variables" as *;
+
+input {
+  width: $inputWidth;
+  color: $darkGrey;
+  border: 1px solid $darkGrey;
+  outline: none;
+  display: block;
+  padding: $halfSize;
+  font-size: $normalSize;
+  background-color: $white;
+
+  &:focus {
+    box-shadow: 0 0 0 2px $midGrey;
+  }
+
+  &.error {
+    border-color: $fiery;
+  }
+
+  &:disabled {
+    color: $darkGrey;
+    border: 1px solid $darkGrey;
+    background-color: $white;
+  }
+
+  &[readonly] {
+    color: $midGrey;
+  }
+
+  &[type=checkbox] {
+    width: $normalSize;
+    height: $normalSize;
+    border: none;
+    margin: 0 $halfSize $halfSize 0;
+    padding: 0;
+    display: inline-block;
+    position: relative;
+    appearance: none;
+    vertical-align: middle;
+  }
+
+  &[type=checkbox]::before {
+    width: $largeSize;
+    height: $largeSize;
+    border: 1px solid $midGrey;
+    content: " ";
+    position: absolute;
+    background-color: $white;
+  }
+
+  &[type=checkbox].error::before {
+    border-color: $fiery;
+  }
+
+  &[type=checkbox]:focus::before {
+    box-shadow: 0 0 0 2px $midGrey;
+  }
+
+  &[type=checkbox]::after {
+    top: $quarterSize;
+    left: $quarterSize;
+    width: $normalSize;
+    height: $normalSize;
+    content: " ";
+    position: absolute;
+    background-size: 0, 0;
+    background-image: url("/image/checkmark.svg"), url("/image/checkmark_disabled.svg");
+  }
+
+  &[type=checkbox]:checked::after {
+    background-size: 100%, 0;
+  }
+
+  &[type=checkbox]:disabled:checked::after {
+    background-size: 0, 100%;
+  }
+}

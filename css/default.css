@@ -1,0 +1,309 @@
+@font-face {
+  src: url("${host}/font/STIXTwoMath-Regular.woff2");
+  font-family: "STIXTwoMath";
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  src: url("${host}/font/STIXTwoText-Regular.woff2");
+  font-family: "STIXTwoText";
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  src: url("${host}/font/STIXTwoText-Bold.woff2");
+  font-family: "STIXTwoText";
+  font-weight: bold;
+  font-style: normal;
+}
+@font-face {
+  src: url("${host}/font/STIXTwoText-Italic.woff2");
+  font-family: "STIXTwoText";
+  font-weight: normal;
+  font-style: italic;
+}
+@font-face {
+  src: url("${host}/font/STIXTwoText-BoldItalic.woff2");
+  font-family: "STIXTwoText";
+  font-weight: bold;
+  font-style: italic;
+}
+*,
+*::after,
+*::before {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  -webkit-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  -ms-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-size: 100%;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+html {
+  font-size: 10px;
+  line-height: 1.5;
+  font-family: "STIXTwoText", "STIXTwoMath";
+  font-kerning: normal;
+  font-synthesis: none;
+  font-variant-ligatures: common-ligatures contextual;
+}
+
+div.view {
+  color: #332f32;
+  display: grid;
+  min-height: 100vh;
+  flex-direction: column;
+  background-color: #ffffff;
+  grid-template-columns: auto;
+  grid-template-areas: "header" "dialog" "form";
+  grid-template-rows: 16rem auto 1fr;
+}
+@media (min-width: 1000px) {
+  div.view {
+    grid-template-rows: auto auto 1fr;
+  }
+}
+div.checkbox {
+  margin-bottom: 1.7rem;
+}
+div.input {
+  margin-bottom: 1.7rem;
+}
+div.link-buttons {
+  margin-top: 1.7rem;
+}
+div.dialog {
+  padding: 1.7rem;
+  grid-area: dialog;
+  padding-bottom: 0;
+}
+div.dialog-background {
+  display: none;
+}
+div.dialog-foreground {
+  position: relative;
+}
+div.dialog-foreground.error {
+  color: #ae530f;
+}
+div.dialog-foreground.success {
+  color: #0a5205;
+}
+
+header {
+  display: grid;
+  padding: 1.7rem;
+  grid-row-gap: 1.7rem;
+  height: 16rem;
+  padding-bottom: 1.7rem;
+  background-color: #332f32;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: auto;
+  grid-template-areas: " primary-heading " " . ";
+}
+@media (min-width: 1000px) {
+  header {
+    height: auto;
+    padding-bottom: 0;
+    background-color: inherit;
+    grid-template-rows: auto;
+    grid-template-columns: auto auto;
+    grid-template-areas: " primary-heading . ";
+  }
+}
+
+footer {
+  display: none;
+}
+
+section.dialog-buttons {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+}
+p {
+  font-size: 1.7rem;
+}
+p.error {
+  color: #ae530f;
+  margin: 0.4rem 0 0 0;
+}
+p.dialog-message {
+  font-weight: bold;
+}
+
+a.header {
+  grid-area: primary-heading;
+  font-size: 3.4rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #ffffff;
+  align-self: center;
+  justify-self: center;
+}
+a.header :visited {
+  color: #ffffff;
+}
+@media (min-width: 1000px) {
+  a.header {
+    color: #332f32;
+    align-self: start;
+    justify-self: start;
+  }
+  a.header :visited {
+    color: #332f32;
+  }
+}
+a.header::after {
+  content: "Open Mathematics";
+}
+
+form {
+  padding: 1.7rem;
+  grid-area: form;
+}
+
+input {
+  width: 32rem;
+  color: #332f32;
+  border: 1px solid #332f32;
+  outline: none;
+  display: block;
+  padding: 0.8rem;
+  font-size: 1.7rem;
+  background-color: #ffffff;
+}
+input:focus {
+  box-shadow: 0 0 0 2px #555E62;
+}
+input.error {
+  border-color: #ae530f;
+}
+input:disabled {
+  color: #332f32;
+  border: 1px solid #332f32;
+  background-color: #ffffff;
+}
+input[readonly] {
+  color: #555E62;
+}
+input[type=checkbox] {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: none;
+  margin: 0 0.8rem 0.8rem 0;
+  padding: 0;
+  display: inline-block;
+  position: relative;
+  appearance: none;
+  vertical-align: middle;
+}
+input[type=checkbox]::before {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid #555E62;
+  content: " ";
+  position: absolute;
+  background-color: #ffffff;
+}
+input[type=checkbox].error::before {
+  border-color: #ae530f;
+}
+input[type=checkbox]:focus::before {
+  box-shadow: 0 0 0 2px #555E62;
+}
+input[type=checkbox]::after {
+  top: 0.4rem;
+  left: 0.4rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  content: " ";
+  position: absolute;
+  background-size: 0, 0;
+  background-image: url("/image/checkmark.svg"), url("/image/checkmark_disabled.svg");
+}
+input[type=checkbox]:checked::after {
+  background-size: 100%, 0;
+}
+input[type=checkbox]:disabled:checked::after {
+  background-size: 0, 100%;
+}
+
+label {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: bold;
+  margin-right: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+label.checkbox {
+  display: inline-block;
+  margin-left: 0.8rem;
+  margin-bottom: 0;
+  vertical-align: middle;
+}
+
+button {
+  font-size: 1.7rem;
+  cursor: pointer;
+  outline: none;
+}
+button:focus {
+  box-shadow: 0 0 0 2px #555E62;
+}
+button:not(:disabled):hover {
+  text-decoration: underline;
+}
+button.link {
+  color: #0030e6;
+  display: block;
+  background: transparent;
+  margin-bottom: 0.8rem;
+}
+button.submit {
+  color: #332f32;
+  border: 1px solid #332f32;
+  height: 3.4rem;
+  display: inline-block;
+  padding-left: 1.7rem;
+  padding-right: 1.7rem;
+  text-transform: uppercase;
+  background-color: #efeff1;
+}
+button.submit:disabled {
+  color: #332f32;
+  cursor: default;
+  background-color: #ffffff;
+}
+button.dialog {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: auto;
+  border: none;
+  padding: 0;
+  position: absolute;
+  font-size: 0;
+  background: transparent;
+}
+button.dialog:focus {
+  box-shadow: none;
+}
