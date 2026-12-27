@@ -127,10 +127,6 @@ header {
   }
 }
 
-footer {
-  display: none;
-}
-
 section.dialog-buttons {
   top: 0;
   left: 0;
